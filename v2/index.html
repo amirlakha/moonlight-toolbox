@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Moonlight Toybox 2</title>
+<meta name="description" content="An original adventure and play world for young children: build a toy, explore a night-time house and play mini-games.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b1740">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1740'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffe9a8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/v2.css">
+</head>
+<body>
+<div id="app">
+
+<!-- HOME -->
+<section id="s-home" class="screen on">
+  <div class="hm-scene" id="hmScene"><canvas id="hmCv"></canvas>
+    <h1 class="logo">Moonlight<br>Toybox<small id="hmRank">Toy Rookie</small></h1>
+    <div class="topr"><div class="pill"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6l-6.3 3.5 1.5-7L2 9.300l7-.8z"/></svg><b class="starcount">0</b></div>
+      <button class="ib alt" id="musicBtn" aria-label="Music on or off"></button>
+      <button class="ib alt" id="soundBtn" aria-label="Sound on or off"></button>
+    </div>
+    <div id="hmToys"></div>
+  </div>
+  <nav class="hm-nav" id="hmNav" aria-label="Things to do"></nav>
+</section>
+
+<!-- ADVENTURE -->
+<section id="s-adventure" class="screen">
+  <div class="adv" id="advWrap"><canvas id="advCv"></canvas>
+    <div class="adv-top"><button class="ib" data-go="home" aria-label="Home"></button><div class="adv-title" id="advTitle"></div><div class="adv-moons" id="advMoons"></div><button class="sndb" data-snd aria-label="Sound on or off"></button></div>
+    <div class="adv-quest" id="advQuest"></div>
+    <div class="adv-say" id="advSay" aria-live="polite" hidden></div>
+    <div class="adv-pad"><button class="padb" id="padL" aria-label="Walk left"></button><button class="padb" id="padR" aria-label="Walk right"></button></div>
+    <button class="padb jump" id="padJ" aria-label="Jump"></button>
+    <button class="padb act" id="padA" aria-label="Talk or use" hidden></button>
+  </div>
+</section>
+
+<!-- CUT-SCENE -->
+<section id="s-scene" class="screen">
+  <div class="cs" id="csWrap"><canvas id="csCv"></canvas>
+    <p class="cs-text" id="csText" aria-live="polite"></p>
+    <div class="cs-foot"><button class="ib alt" id="csRead" aria-label="Read to me"></button><button class="btn go" id="csNext">Next</button><button class="btn" id="csSkip">Skip</button></div>
+  </div>
+</section>
+
+<!-- ARCADE -->
+<section id="s-arcade" class="screen">
+  <header class="bar"><button class="ib" data-go="home" aria-label="Home"></button><h2>Games</h2><div class="pill"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6l-6.3 3.5 1.5-7L2 9.300l7-.8z"/></svg><b class="starcount">0</b></div></header>
+  <div class="arc-wrap"><div class="arc-grid" id="arcGrid"></div></div>
+</section>
+
+<!-- GAME RUNNER -->
+<section id="s-game" class="screen">
+  <header class="bar"><button class="ib" id="gBack" aria-label="Back"></button><h2 id="gTitle">Game</h2><span class="lvlchip" id="gLevel">Level 1</span><button class="sndb" data-snd aria-label="Sound on or off"></button><div class="pill"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6l-6.3 3.5 1.5-7L2 9.300l7-.8z"/></svg><b class="starcount">0</b></div></header>
+  <div class="play"><div id="gRoot"></div>
+    <div id="gHudBar"><div id="gHud"></div><div id="gTime" hidden><i></i></div></div>
+    <div class="hint" id="gHint" hidden></div>
+  </div>
+</section>
+
+<!-- ================= TOY MAKER ================= -->
+<section id="s-maker" class="screen">
+  <header class="bar"><button class="ib" data-go="home" aria-label="Home"></button><h2>Make a Toy</h2><div class="pill"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.600l-6.300 3.500 1.500-7L2 9.300l7-.8z"/></svg><b class="starcount">0</b></div></header>
+  <div class="mk-body">
+    <div class="mk-stage">
+      <div class="me bob" id="mkStage"></div>
+      <div class="mk-name" id="mkName"></div>
+      <div class="mk-side">
+        <button class="ib" id="mkDice" aria-label="Surprise me"></button>
+        <button class="ib alt" id="mkNewName" aria-label="New name"></button>
+      </div>
+    </div>
+    <div class="mk-right">
+      <div class="mk-tabs" id="mkTabs"></div>
+      <div class="mk-opts" id="mkOpts"></div>
+      <div class="mk-foot"><button class="btn go" id="mkDone">Done! Let's play</button></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= TOY SHELF ================= -->
+<section id="s-shelf" class="screen">
+  <header class="bar"><button class="ib" data-go="home" aria-label="Home"></button><h2>Toy Shelf</h2><div class="pill"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.600l-6.300 3.500 1.500-7L2 9.300l7-.8z"/></svg><b class="starcount">0</b></div></header>
+  <div class="sh-wrap">
+    <div class="sh-h">Toy friends <span id="shCount"></span></div>
+    <div class="sh-grid" id="shGrid"></div>
+    <div class="sh-h">Game levels <span id="lvCount"></span></div>
+    <div class="lv-grid" id="shLevels"></div>
+    <button class="grown" id="grownBtn"><i></i><span>Grown-ups: press and hold</span></button>
+  </div>
+</section>
+
+
+</div>
+<div class="ov" id="overlay" role="dialog" aria-modal="true" aria-label="Message" hidden><div class="card" id="ovCard"></div></div>
+<div id="confetti" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<script src="js/core.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/games/bubbles.js"></script>
+<script src="js/games/catch.js"></script>
+<script src="js/games/copycat.js"></script>
+<script src="js/games/dots.js"></script>
+<script src="js/games/drums.js"></script>
+<script src="js/games/fishing.js"></script>
+<script src="js/games/jigsaw.js"></script>
+<script src="js/games/match.js"></script>
+<script src="js/games/maze.js"></script>
+<script src="js/games/paint.js"></script>
+<script src="js/games/rocket.js"></script>
+<script src="js/games/runner.js"></script>
+<script src="js/games/seek.js"></script>
+<script src="js/games/shadow.js"></script>
+<script src="js/games/snack.js"></script>
+<script src="js/games/sorter.js"></script>
+<script src="js/games/tower.js"></script>
+<script src="js/games/tracks.js"></script>
+<script src="js/games/whack.js"></script>
+<script src="js/world.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/adventure.js"></script>
+<script src="js/maker.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
